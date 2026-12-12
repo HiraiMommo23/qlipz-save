@@ -153,9 +153,12 @@
       <div id="errorBox" class="hidden mt-4 glass border-red-500/40 bg-red-500/10 text-red-300 text-sm px-4 py-3 rounded-xl"></div>
     </section>
 
-    <!-- Result Card (Hidden by default) -->
-    <section id="resultSection" class="hidden mt-10 max-w-2xl mx-auto">
-      <div class="glass-strong rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col sm:flex-row gap-5 items-center sm:items-start">
+    <!-- Result Modal Pop-up (Hidden by default) -->
+    <section id="resultSection" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md overflow-y-auto">
+      <div class="glass-strong rounded-3xl p-5 sm:p-6 shadow-2xl w-full max-w-2xl relative flex flex-col sm:flex-row gap-5 items-center sm:items-start my-auto border border-white/15">
+        <button id="closeResultModal" type="button" aria-label="Tutup" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full glass hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center text-sm cursor-pointer transition">
+          ✕
+        </button>
         <div class="relative flex-shrink-0">
           <img id="videoCover" src="" alt="Thumbnail" class="w-36 h-48 object-cover rounded-2xl border border-white/10 shadow-lg" />
           <span id="videoDuration" class="hidden absolute bottom-2 right-2 bg-slate-950/80 text-white text-[11px] font-semibold px-2 py-0.5 rounded-md border border-white/10"></span>
@@ -180,17 +183,18 @@
           </div>
 
           <div class="flex flex-col gap-2.5">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Pilih Kualitas &amp; Format:</p>
             <a id="dlNoWm" href="#" download
                class="hidden glass hover:bg-white/10 text-white text-sm font-semibold py-2.5 px-4 rounded-xl text-center transition" data-i18n="dlNoWm">
-              Download MP4 (Tanpa Watermark)
+              Download MP4 • Standard (Tanpa Watermark)
             </a>
             <a id="dlHd" href="#" download
                class="hidden glow-btn text-white text-sm font-semibold py-2.5 px-4 rounded-xl text-center relative flex items-center justify-center">
-              <span data-i18n="dlHd">Download MP4 (HD • Kualitas Jernih)</span>
+              <span data-i18n="dlHd">Download MP4 • HD (Kualitas Tinggi)</span>
             </a>
             <a id="dlMp3" href="#" download
                class="hidden glass hover:bg-white/10 text-slate-200 text-sm font-medium py-2.5 px-4 rounded-xl text-center transition" data-i18n="dlMp3">
-              Download Audio (MP3)
+              Download Audio • MP3
             </a>
           </div>
 
@@ -441,6 +445,37 @@
     const btnSpinner = document.getElementById('btnSpinner');
     const errorBox = document.getElementById('errorBox');
     const resultSection = document.getElementById('resultSection');
+    const closeResultModal = document.getElementById('closeResultModal');
+
+    function playSuccessChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      } catch {}
+    }
+
+    if (closeResultModal) {
+      closeResultModal.addEventListener('click', () => resultSection.classList.add('hidden'));
+    }
+    resultSection.addEventListener('click', (e) => {
+      if (e.target === resultSection) resultSection.classList.add('hidden');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') resultSection.classList.add('hidden');
+    });
 
     function triggerDirectDownload(proxyUrl, filename) {
       const a = document.createElement('a');
@@ -588,6 +623,7 @@
         }
 
         resultSection.classList.remove('hidden');
+        playSuccessChime();
       } catch (err) {
         errorBox.textContent = err.message;
         errorBox.classList.remove('hidden');
