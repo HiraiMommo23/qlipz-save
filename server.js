@@ -1,96 +1,170 @@
 const express = require('express');
 const path = require('path');
+const { Readable, Transform } = require('stream');
+const { pipeline } = require('stream/promises');
+const { securityHeaders, createRateLimiter } = require('./src/middleware/security');
+const { validateTikTokUrl, safeFetchMedia } = require('./src/utils/urlValidator');
+const { fetchTikTokMedia } = require('./src/providers');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const MAX_FILE_BYTES = 100 * 1024 * 1024; // 100 MB safety cap
 
-app.use(express.json());
+app.set('trust proxy', 1);
+app.disable('x-powered-by');
+app.use(securityHeaders);
+app.use(express.json({ limit: '16kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// API endpoint to fetch TikTok video info (no watermark)
-app.post('/api/download', async (req, res) => {
-  const { url } = req.body;
+const downloadLimiter = createRateLimiter({
+  windowMs: 60 * 1000,
+  max: 25,
+  message: 'Terlalu banyak permintaan. Silakan tunggu sebentar sebelum mencoba lagi.'
+});
 
-  if (!url || !url.includes('tiktok.com')) {
+const fileLimiter = createRateLimiter({
+  windowMs: 60 * 1000,
+  max: 40,
+  message: 'Terlalu banyak unduhan dalam waktu singkat. Silakan coba lagi nanti.'
+});
+
+const ALLOWED_CONTENT_PREFIXES = [
+  'video/',
+  'audio/',
+  'image/',
+  'application/octet-stream'
+];
+
+function sanitizeFilename(rawName) {
+  const base = String(rawName || 'qlipz-save-media.mp4')
+    .replace(/[\r\n"]/g, '')
+    .replace(/[^a-zA-Z0-9._-]/g, '_')
+    .slice(0, 120);
+  return base || 'qlipz-save-media.mp4';
+}
+
+// API endpoint to fetch TikTok media metadata
+app.post('/api/download', downloadLimiter, async (req, res) => {
+  const check = validateTikTokUrl(req.body?.url);
+  if (!check.valid) {
     return res.status(400).json({
       success: false,
-      error: 'Masukkan link video TikTok yang valid (contoh: https://www.tiktok.com/@user/video/...)'
+      error: check.error
     });
   }
 
   try {
-    const apiUrl = `https://www.tikwm.com/api/?url=${encodeURIComponent(url.trim())}&hd=1`;
-    const response = await fetch(apiUrl, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-      }
-    });
-
-    const data = await response.json();
-
-    if (data.code !== 0 || !data.data) {
-      return res.status(404).json({
+    const result = await fetchTikTokMedia(check.url);
+    if (!result.ok) {
+      return res.status(result.status || 404).json({
         success: false,
-        error: data.msg || 'Video tidak ditemukan atau bersifat privat.'
+        error: result.error
       });
     }
 
-    const video = data.data;
     return res.json({
       success: true,
-      data: {
-        id: video.id,
-        title: video.title || 'TikTok Video',
-        author: video.author?.nickname || video.author?.unique_id || 'TikTok Creator',
-        avatar: video.author?.avatar || '',
-        cover: video.cover,
-        play: video.play,         // No watermark MP4
-        hdplay: video.hdplay,     // HD No watermark MP4 (if available)
-        music: video.music,       // Audio MP3
-        duration: video.duration
-      }
+      data: result.data
     });
   } catch (err) {
-    console.error('Download API Error:', err);
-    return res.status(500).json({
+    console.error('Download API Error:', err?.name || 'Error');
+    const isTimeout = err?.name === 'AbortError';
+    return res.status(isTimeout ? 504 : 502).json({
       success: false,
-      error: 'Gagal mengambil data video. Silakan coba lagi.'
+      error: isTimeout
+        ? 'Permintaan ke server sumber memakan waktu terlalu lama. Silakan coba lagi.'
+        : 'Gagal mengambil data video. Silakan coba lagi.'
     });
   }
 });
 
-// Proxy endpoint to force browser download into Downloads folder
-app.get('/api/file', async (req, res) => {
+// Streaming proxy endpoint to force browser download safely
+app.get('/api/file', fileLimiter, async (req, res) => {
   const { url, filename } = req.query;
-  if (!url) {
+  if (!url || typeof url !== 'string') {
     return res.status(400).send('URL is required');
   }
 
   try {
-    const response = await fetch(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+    const upstream = await safeFetchMedia(url, { timeoutMs: 20000, maxRedirects: 3 });
+
+    if (!upstream.ok) {
+      return res.status(upstream.status).send('Gagal mengunduh file dari sumber.');
+    }
+
+    const contentType = (upstream.headers.get('content-type') || 'application/octet-stream').toLowerCase();
+    const isAllowedType = ALLOWED_CONTENT_PREFIXES.some((prefix) => contentType.startsWith(prefix));
+    if (!isAllowedType) {
+      return res.status(415).send('Tipe file tidak didukung.');
+    }
+
+    const contentLengthHeader = upstream.headers.get('content-length');
+    if (contentLengthHeader) {
+      const length = Number(contentLengthHeader);
+      if (Number.isFinite(length) && length > MAX_FILE_BYTES) {
+        return res.status(413).send('Ukuran file melebihi batas maksimal (100 MB).');
+      }
+      if (Number.isFinite(length) && length > 0) {
+        res.setHeader('Content-Length', String(length));
+      }
+    }
+
+    const safeName = sanitizeFilename(filename);
+    res.setHeader('Content-Disposition', `attachment; filename="${safeName}"`);
+    res.setHeader('Content-Type', contentType);
+    res.setHeader('Cache-Control', 'no-store');
+
+    if (!upstream.body) {
+      return res.status(502).send('Stream sumber tidak tersedia.');
+    }
+
+    let transferred = 0;
+    const sizeGuard = new Transform({
+      transform(chunk, encoding, callback) {
+        transferred += chunk.length;
+        if (transferred > MAX_FILE_BYTES) {
+          callback(new Error('FILE_TOO_LARGE'));
+          return;
+        }
+        callback(null, chunk);
       }
     });
 
-    if (!response.ok) {
-      return res.status(response.status).send('Gagal mengunduh file');
+    const nodeStream = Readable.fromWeb(upstream.body);
+    req.on('close', () => {
+      nodeStream.destroy();
+    });
+
+    await pipeline(nodeStream, sizeGuard, res);
+  } catch (err) {
+    if (err?.message === 'FILE_TOO_LARGE') {
+      if (!res.headersSent) {
+        return res.status(413).send('Ukuran file melebihi batas maksimal (100 MB).');
+      }
+      res.destroy();
+      return;
     }
 
-    const safeName = (filename || 'qlipz-save-video.mp4').replace(/[^a-zA-Z0-9._-]/g, '_');
-    const contentType = response.headers.get('content-type') || 'application/octet-stream';
+    const isBlocked =
+      err?.message?.includes('allowlist') ||
+      err?.message?.includes('Blocked') ||
+      err?.message?.includes('Invalid media URL') ||
+      err?.message?.includes('Malformed media URL');
 
-    res.setHeader('Content-Disposition', `attachment; filename="${safeName}"`);
-    res.setHeader('Content-Type', contentType);
-
-    const arrayBuffer = await response.arrayBuffer();
-    res.send(Buffer.from(arrayBuffer));
-  } catch (err) {
-    console.error('File Proxy Error:', err);
-    res.status(500).send('Terjadi kesalahan saat mengunduh file.');
+    if (!res.headersSent) {
+      if (isBlocked) {
+        return res.status(403).send('URL media tidak diizinkan.');
+      }
+      return res.status(502).send('Terjadi kesalahan saat mengunduh file.');
+    }
+    res.destroy();
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Qlipz Save server berjalan di http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Qlipz Save server berjalan di http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

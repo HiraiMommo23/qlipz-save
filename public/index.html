@@ -9,7 +9,25 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Qlipz Save — Download Video TikTok Tanpa Watermark HD" />
   <meta property="og:description" content="Download video TikTok tanpa watermark gratis, cepat, kualitas HD (MP4 & MP3)." />
+  <meta property="og:url" content="https://qlipz-save.vercel.app/" />
+  <link rel="canonical" href="https://qlipz-save.vercel.app/" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Qlipz Save",
+    "url": "https://qlipz-save.vercel.app/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Download video TikTok tanpa watermark secara gratis dan cepat dengan kualitas HD (MP4 & MP3)."
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -157,16 +175,34 @@
 
     <!-- Result Card (Hidden by default) -->
     <section id="resultSection" class="hidden mt-10 max-w-2xl mx-auto">
-      <div class="glass-strong rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col sm:flex-row gap-5 items-center">
-        <img id="videoCover" src="" alt="Thumbnail" class="w-36 h-48 object-cover rounded-2xl border border-white/10 shadow-lg flex-shrink-0" />
-        <div class="flex-1 text-left w-full">
-          <p id="videoAuthor" class="text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-1"></p>
-          <h3 id="videoTitle" class="text-base font-bold text-white line-clamp-2 mb-4"></h3>
+      <div class="glass-strong rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col sm:flex-row gap-5 items-center sm:items-start">
+        <div class="relative flex-shrink-0">
+          <img id="videoCover" src="" alt="Thumbnail" class="w-36 h-48 object-cover rounded-2xl border border-white/10 shadow-lg" />
+          <span id="videoDuration" class="hidden absolute bottom-2 right-2 bg-slate-950/80 text-white text-[11px] font-semibold px-2 py-0.5 rounded-md border border-white/10"></span>
+        </div>
+        <div class="flex-1 text-left w-full min-w-0">
+          <p id="videoAuthor" class="text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-1 truncate"></p>
+          <h3 id="videoTitle" class="text-base font-bold text-white line-clamp-3 mb-3 break-words"></h3>
+
+          <div class="flex flex-wrap gap-2 mb-4">
+            <button id="copyCaptionBtn" type="button" class="glass hover:bg-white/10 text-slate-300 text-xs font-medium px-3 py-1.5 rounded-lg transition cursor-pointer">
+              Salin Caption
+            </button>
+            <button id="copyLinkBtn" type="button" class="glass hover:bg-white/10 text-slate-300 text-xs font-medium px-3 py-1.5 rounded-lg transition cursor-pointer">
+              Salin Link
+            </button>
+            <a id="dlCover" href="#" download class="hidden glass hover:bg-white/10 text-slate-300 text-xs font-medium px-3 py-1.5 rounded-lg transition">
+              Thumbnail
+            </a>
+            <button id="resetBtn" type="button" class="glass hover:bg-white/10 text-slate-300 text-xs font-medium px-3 py-1.5 rounded-lg transition cursor-pointer">
+              Download Lagi
+            </button>
+          </div>
 
           <div class="flex flex-col gap-2.5">
             <a id="dlNoWm" href="#" download
-               class="glass hover:bg-white/10 text-white text-sm font-semibold py-2.5 px-4 rounded-xl text-center transition" data-i18n="dlNoWm">
-              Download MP4 (720p • Tanpa Watermark)
+               class="hidden glass hover:bg-white/10 text-white text-sm font-semibold py-2.5 px-4 rounded-xl text-center transition" data-i18n="dlNoWm">
+              Download MP4 (Tanpa Watermark)
             </a>
             <a id="dlHd" href="#" download
                class="hidden glow-btn text-white text-sm font-semibold py-2.5 px-4 rounded-xl text-center relative flex items-center justify-center">
@@ -174,9 +210,15 @@
               <span class="absolute -top-2 right-3 bg-amber-400 text-slate-950 text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wide whitespace-nowrap shadow">Watch Ad</span>
             </a>
             <a id="dlMp3" href="#" download
-               class="glass hover:bg-white/10 text-slate-200 text-sm font-medium py-2.5 px-4 rounded-xl text-center transition" data-i18n="dlMp3">
+               class="hidden glass hover:bg-white/10 text-slate-200 text-sm font-medium py-2.5 px-4 rounded-xl text-center transition" data-i18n="dlMp3">
               Download Audio (MP3)
             </a>
+          </div>
+
+          <!-- Photo / Slideshow Gallery -->
+          <div id="photoGallery" class="hidden mt-4 pt-4 border-t border-white/10">
+            <p class="text-xs font-semibold text-slate-300 mb-2">Foto / Slideshow Tersedia:</p>
+            <div id="photoGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
           </div>
         </div>
       </div>
@@ -493,20 +535,70 @@
 
         const d = json.data;
         const baseName = `qlipz-save-${d.id || Date.now()}`;
-        const noWmProxy = `/api/file?url=${encodeURIComponent(d.play)}&filename=${encodeURIComponent(baseName + '.mp4')}`;
-        const mp3Proxy = `/api/file?url=${encodeURIComponent(d.music)}&filename=${encodeURIComponent(baseName + '.mp3')}`;
 
-        document.getElementById('videoCover').src = d.cover;
-        document.getElementById('videoAuthor').textContent = '@' + d.author;
-        document.getElementById('videoTitle').textContent = d.title;
+        document.getElementById('videoCover').src = d.cover || '';
+        document.getElementById('videoAuthor').textContent = d.username || ('@' + d.author);
+        document.getElementById('videoTitle').textContent = d.title || 'TikTok Video';
+
+        const durEl = document.getElementById('videoDuration');
+        if (d.duration > 0) {
+          const mins = Math.floor(d.duration / 60);
+          const secs = String(d.duration % 60).padStart(2, '0');
+          durEl.textContent = `${mins}:${secs}`;
+          durEl.classList.remove('hidden');
+        } else {
+          durEl.classList.add('hidden');
+        }
+
+        const dlCover = document.getElementById('dlCover');
+        if (d.cover) {
+          dlCover.href = `/api/file?url=${encodeURIComponent(d.cover)}&filename=${encodeURIComponent(baseName + '-cover.jpg')}`;
+          dlCover.setAttribute('download', `${baseName}-cover.jpg`);
+          dlCover.classList.remove('hidden');
+        } else {
+          dlCover.classList.add('hidden');
+        }
+
+        document.getElementById('copyCaptionBtn').onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(d.title || '');
+            document.getElementById('copyCaptionBtn').textContent = 'Tersalin!';
+            setTimeout(() => { document.getElementById('copyCaptionBtn').textContent = 'Salin Caption'; }, 1800);
+          } catch {}
+        };
+
+        document.getElementById('copyLinkBtn').onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(urlInput.value.trim());
+            document.getElementById('copyLinkBtn').textContent = 'Link Tersalin!';
+            setTimeout(() => { document.getElementById('copyLinkBtn').textContent = 'Salin Link'; }, 1800);
+          } catch {}
+        };
+
+        document.getElementById('resetBtn').onclick = () => {
+          urlInput.value = '';
+          resultSection.classList.add('hidden');
+          errorBox.classList.add('hidden');
+          urlInput.focus();
+        };
 
         const dlNoWm = document.getElementById('dlNoWm');
-        dlNoWm.href = noWmProxy;
-        dlNoWm.setAttribute('download', `${baseName}.mp4`);
+        if (d.play) {
+          dlNoWm.href = `/api/file?url=${encodeURIComponent(d.play)}&filename=${encodeURIComponent(baseName + '.mp4')}`;
+          dlNoWm.setAttribute('download', `${baseName}.mp4`);
+          dlNoWm.classList.remove('hidden');
+        } else {
+          dlNoWm.classList.add('hidden');
+        }
 
         const dlMp3 = document.getElementById('dlMp3');
-        dlMp3.href = mp3Proxy;
-        dlMp3.setAttribute('download', `${baseName}.mp3`);
+        if (d.music) {
+          dlMp3.href = `/api/file?url=${encodeURIComponent(d.music)}&filename=${encodeURIComponent(baseName + '.mp3')}`;
+          dlMp3.setAttribute('download', `${baseName}.mp3`);
+          dlMp3.classList.remove('hidden');
+        } else {
+          dlMp3.classList.add('hidden');
+        }
 
         const hdBtn = document.getElementById('dlHd');
         if (d.hdplay) {
@@ -521,6 +613,31 @@
           };
         } else {
           hdBtn.classList.add('hidden');
+        }
+
+        const photoGallery = document.getElementById('photoGallery');
+        const photoGrid = document.getElementById('photoGrid');
+        photoGrid.innerHTML = '';
+        if (Array.isArray(d.images) && d.images.length > 0) {
+          d.images.forEach((imgUrl, idx) => {
+            const card = document.createElement('div');
+            card.className = 'glass rounded-xl p-1.5 flex flex-col gap-1.5';
+            const img = document.createElement('img');
+            img.src = imgUrl;
+            img.alt = `Photo ${idx + 1}`;
+            img.className = 'w-full h-24 object-cover rounded-lg';
+            const link = document.createElement('a');
+            link.href = `/api/file?url=${encodeURIComponent(imgUrl)}&filename=${encodeURIComponent(`${baseName}-photo-${idx + 1}.jpg`)}`;
+            link.setAttribute('download', `${baseName}-photo-${idx + 1}.jpg`);
+            link.className = 'text-[11px] font-semibold text-center py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition';
+            link.textContent = `Download #${idx + 1}`;
+            card.appendChild(img);
+            card.appendChild(link);
+            photoGrid.appendChild(card);
+          });
+          photoGallery.classList.remove('hidden');
+        } else {
+          photoGallery.classList.add('hidden');
         }
 
         resultSection.classList.remove('hidden');
