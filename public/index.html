@@ -63,6 +63,14 @@
     details summary::-webkit-details-marker {
       display: none;
     }
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
+      -webkit-text-fill-color: #f8fafc !important;
+      caret-color: #f8fafc;
+      transition: background-color 5000s ease-in-out 0s;
+    }
   </style>
 </head>
 <body class="min-h-screen relative selection:bg-purple-500/30">
