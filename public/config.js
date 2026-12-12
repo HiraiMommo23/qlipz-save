@@ -4,7 +4,7 @@
 window.APP_CONFIG = {
   brandName: 'Qlipz Save',
   footerBrand: 'QlipzSave',
-  contactEmail: 'admin@qlipzsave.com',
+  contactEmail: 'hapeid030@gmail.com',
   year: '2026',
   smartlinkUrl: ''
 };

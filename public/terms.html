@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terms of Service — Qlipz Save</title>
+  <title>Syarat &amp; Ketentuan — Qlipz Save</title>
+  <meta name="description" content="Syarat dan Ketentuan penggunaan layanan Qlipz Save untuk mengunduh konten video publik." />
+  <link rel="canonical" href="https://qlipz-save.vercel.app/terms.html" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -12,22 +14,53 @@
     .glass { background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.09); }
   </style>
 </head>
-<body class="min-h-screen px-4 py-10">
-  <div class="max-w-3xl mx-auto">
-    <a href="/" class="inline-flex items-center gap-2 text-sm text-purple-400 hover:text-purple-300 mb-6">&larr; Kembali ke Beranda</a>
+<body class="min-h-screen px-4 py-8 flex flex-col">
+  <header class="max-w-4xl w-full mx-auto mb-8 flex flex-wrap items-center justify-between gap-4 glass rounded-2xl px-5 py-3.5">
+    <a href="/" class="text-lg font-extrabold text-white">Qlipz Save</a>
+    <nav class="flex flex-wrap gap-4 text-xs sm:text-sm text-slate-300">
+      <a href="/guides.html" class="hover:text-white">Panduan</a>
+      <a href="/about.html" class="hover:text-white">Tentang Kami</a>
+      <a href="/privacy.html" class="hover:text-white">Privasi</a>
+      <a href="/terms.html" class="text-white font-semibold">Ketentuan</a>
+      <a href="/dmca.html" class="hover:text-white">DMCA</a>
+      <a href="/contact.html" class="hover:text-white">Kontak</a>
+    </nav>
+  </header>
+
+  <main class="max-w-3xl w-full mx-auto flex-1">
     <div class="glass rounded-3xl p-6 sm:p-10 space-y-5 text-sm text-slate-300 leading-relaxed">
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Terms of Service</h1>
-      <p>Dengan mengakses dan menggunakan <strong>Qlipz Save</strong>, Anda setuju untuk mematuhi ketentuan berikut:</p>
-      <h2 class="text-lg font-bold text-white pt-2">1. Penggunaan yang Diizinkan</h2>
-      <p>Qlipz Save ditujukan untuk penggunaan pribadi dan non-komersial. Anda bertanggung jawab penuh atas konten yang Anda unduh dan wajib menghormati hak cipta pemilik konten asli.</p>
-      <h2 class="text-lg font-bold text-white pt-2">2. Penafian (Disclaimer)</h2>
-      <p>Qlipz Save tidak berafiliasi dengan TikTok atau ByteDance Ltd. Layanan disediakan "sebagaimana adanya" tanpa jaminan ketersediaan tanpa gangguan.</p>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Syarat &amp; Ketentuan</h1>
+      <p class="text-xs text-slate-400">Terakhir diperbarui: 13 Desember 2026</p>
+      <p>Dengan mengakses dan menggunakan <strong>Qlipz Save</strong>, Anda menyetujui ketentuan berikut:</p>
+
+      <h2 class="text-lg font-bold text-white pt-2">1. Penggunaan yang Diizinkan &amp; Larangan</h2>
+      <p>Qlipz Save ditujukan untuk penggunaan pribadi, arsip konten milik sendiri, atau referensi non-komersial. Anda dilarang menggunakan layanan ini untuk mengunduh konten secara otomatis/massal (scraping), mendistribusikan ulang karya berhak cipta tanpa izin, atau melakukan tindakan yang membebani server.</p>
+
+      <h2 class="text-lg font-bold text-white pt-2">2. Batasan Tanggung Jawab</h2>
+      <p>Qlipz Save tidak berafiliasi dengan TikTok atau ByteDance Ltd. Layanan disediakan "sebagaimana adanya" tanpa jaminan ketersediaan tanpa gangguan. Anda bertanggung jawab penuh atas konten yang Anda unduh dan wajib menghormati hak cipta pemilik asli.</p>
+
+      <h2 class="text-lg font-bold text-white pt-2">3. Hukum yang Berlaku &amp; Perubahan Ketentuan</h2>
+      <p>Syarat dan Ketentuan ini diatur oleh hukum yang berlaku di Republik Indonesia. Kami berhak memperbarui ketentuan ini sewaktu-waktu dan perubahan akan berlaku sejak dipublikasikan di halaman ini.</p>
+
+      <h2 class="text-lg font-bold text-white pt-2">4. Kontak</h2>
+      <p>Pertanyaan terkait ketentuan ini dapat dikirimkan ke <strong id="termsEmail" class="text-white">hapeid030@gmail.com</strong>.</p>
     </div>
-  </div>
+  </main>
+
+  <footer class="max-w-4xl w-full mx-auto mt-10 pt-6 border-t border-white/10 text-center text-xs text-slate-400 space-y-2">
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="/guides.html" class="hover:text-white">Panduan</a>
+      <a href="/about.html" class="hover:text-white">Tentang Kami</a>
+      <a href="/privacy.html" class="hover:text-white">Kebijakan Privasi</a>
+      <a href="/terms.html" class="hover:text-white">Syarat &amp; Ketentuan</a>
+      <a href="/dmca.html" class="hover:text-white">DMCA</a>
+      <a href="/contact.html" class="hover:text-white">Kontak</a>
+    </div>
+    <p>&copy; 2026 QlipzSave.</p>
+  </footer>
   <script>
-    if (window.APP_CONFIG) {
-      document.title = `Terms of Service — ${window.APP_CONFIG.brandName}`;
-      document.body.innerHTML = document.body.innerHTML.replace(/Qlipz Save/g, window.APP_CONFIG.brandName);
+    if (window.APP_CONFIG?.contactEmail) {
+      document.getElementById('termsEmail').textContent = window.APP_CONFIG.contactEmail;
     }
   </script>
 </body>

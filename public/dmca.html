@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Copyright &amp; DMCA — Qlipz Save</title>
+  <title>Kebijakan Hak Cipta &amp; DMCA — Qlipz Save</title>
+  <meta name="description" content="Kebijakan Hak Cipta, syarat laporan pelanggaran, waktu respons, dan prosedur sanggahan DMCA di Qlipz Save." />
   <link rel="canonical" href="https://qlipz-save.vercel.app/dmca.html" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/config.js"></script>
@@ -13,21 +14,55 @@
     .glass { background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.09); }
   </style>
 </head>
-<body class="min-h-screen px-4 py-10">
-  <div class="max-w-3xl mx-auto">
-    <a href="/" class="inline-flex items-center gap-2 text-sm text-purple-400 hover:text-purple-300 mb-6">&larr; Kembali ke Beranda</a>
+<body class="min-h-screen px-4 py-8 flex flex-col">
+  <header class="max-w-4xl w-full mx-auto mb-8 flex flex-wrap items-center justify-between gap-4 glass rounded-2xl px-5 py-3.5">
+    <a href="/" class="text-lg font-extrabold text-white">Qlipz Save</a>
+    <nav class="flex flex-wrap gap-4 text-xs sm:text-sm text-slate-300">
+      <a href="/guides.html" class="hover:text-white">Panduan</a>
+      <a href="/about.html" class="hover:text-white">Tentang Kami</a>
+      <a href="/privacy.html" class="hover:text-white">Privasi</a>
+      <a href="/terms.html" class="hover:text-white">Ketentuan</a>
+      <a href="/dmca.html" class="text-white font-semibold">DMCA</a>
+      <a href="/contact.html" class="hover:text-white">Kontak</a>
+    </nav>
+  </header>
+
+  <main class="max-w-3xl w-full mx-auto flex-1">
     <div class="glass rounded-3xl p-6 sm:p-10 space-y-5 text-sm text-slate-300 leading-relaxed">
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Copyright &amp; DMCA Policy</h1>
-      <p><strong>Qlipz Save</strong> menghormati hak kekayaan intelektual dan mematuhi ketentuan Digital Millennium Copyright Act (DMCA).</p>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Kebijakan Hak Cipta &amp; DMCA</h1>
+      <p class="text-xs text-slate-400">Terakhir diperbarui: 13 Desember 2026</p>
+      <p><strong>Qlipz Save</strong> menghormati hak kekayaan intelektual sesuai ketentuan Digital Millennium Copyright Act (DMCA) serta peraturan hak cipta yang berlaku.</p>
+
       <h2 class="text-lg font-bold text-white pt-2">1. Penyimpanan Konten</h2>
       <p>Qlipz Save tidak menghosting atau menyimpan file video maupun audio di server kami. Semua permintaan diproses secara langsung dari tautan publik yang dimasukkan pengguna.</p>
-      <h2 class="text-lg font-bold text-white pt-2">2. Pelaporan Pelanggaran</h2>
-      <p>Jika Anda adalah pemilik hak cipta dan ingin melaporkan penyalahgunaan tautan, silakan hubungi kami melalui email di <span id="dmcaEmail" class="text-white font-semibold">admin@qlipzsave.com</span> dengan menyertakan bukti kepemilikan dan URL terkait.</p>
+
+      <h2 class="text-lg font-bold text-white pt-2">2. Syarat Isi Laporan Pelanggaran</h2>
+      <p>Untuk mengajukan laporan pelanggaran hak cipta, kirimkan email ke <strong id="dmcaEmail" class="text-white">hapeid030@gmail.com</strong> dengan menyertakan:</p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Identitas lengkap dan informasi kontak pelapor (nama dan email aktif).</li>
+        <li>Deskripsi karya berhak cipta yang diklaim dilanggar.</li>
+        <li>URL spesifik yang dilaporkan.</li>
+        <li>Pernyataan itikad baik bahwa penggunaan tersebut tidak diizinkan oleh pemilik hak cipta.</li>
+      </ul>
+
+      <h2 class="text-lg font-bold text-white pt-2">3. Perkiraan Waktu Respons &amp; Prosedur Sanggahan</h2>
+      <p>Laporan yang lengkap akan kami tinjau dan tindak lanjuti dalam waktu <strong>1 hingga 3 hari kerja</strong>. Jika Anda merasa laporan tersebut keliru, Anda dapat mengirimkan sanggahan tertulis (<em>counter-notice</em>) ke alamat email yang sama dengan menyertakan alasan dan bukti kepemilikan yang sah.</p>
     </div>
-  </div>
+  </main>
+
+  <footer class="max-w-4xl w-full mx-auto mt-10 pt-6 border-t border-white/10 text-center text-xs text-slate-400 space-y-2">
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="/guides.html" class="hover:text-white">Panduan</a>
+      <a href="/about.html" class="hover:text-white">Tentang Kami</a>
+      <a href="/privacy.html" class="hover:text-white">Kebijakan Privasi</a>
+      <a href="/terms.html" class="hover:text-white">Syarat &amp; Ketentuan</a>
+      <a href="/dmca.html" class="hover:text-white">DMCA</a>
+      <a href="/contact.html" class="hover:text-white">Kontak</a>
+    </div>
+    <p>&copy; 2026 QlipzSave.</p>
+  </footer>
   <script>
-    if (window.APP_CONFIG) {
-      document.title = `Copyright & DMCA — ${window.APP_CONFIG.brandName}`;
+    if (window.APP_CONFIG?.contactEmail) {
       document.getElementById('dmcaEmail').textContent = window.APP_CONFIG.contactEmail;
     }
   </script>

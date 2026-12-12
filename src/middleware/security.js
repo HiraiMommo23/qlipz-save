@@ -19,7 +19,8 @@ function securityHeaders(req, res, next) {
       "frame-src 'self' https://bauval.org https://*.bauval.org",
       "object-src 'none'",
       "base-uri 'self'",
-      "form-action 'self'"
+      "form-action 'self'",
+      "frame-ancestors 'none'"
     ].join('; ')
   );
   next();

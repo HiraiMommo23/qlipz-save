@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070913"/>
+      <stop offset="50%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="50%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="200" cy="140" r="220" fill="#8b5cf6" opacity="0.18"/>
+  <circle cx="1000" cy="490" r="260" fill="#06b6d4" opacity="0.15"/>
+  <rect x="100" y="140" width="1000" height="350" rx="36" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+  <rect x="550" y="190" width="100" height="100" rx="26" fill="url(#accent)"/>
+  <path d="M578 248v8a6 6 0 006 6h32a6 6 0 006-6v-8M582 232l18 18 18-18M600 208v42" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="600" y="355" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="56" font-weight="bold">Qlipz Save</text>
+  <text x="600" y="415" text-anchor="middle" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="28">Download Video TikTok Tanpa Watermark • MP4 &amp; MP3</text>
+</svg>

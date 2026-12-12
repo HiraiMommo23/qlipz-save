@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Qlipz Save</title>
+  <title>Kebijakan Privasi — Qlipz Save</title>
+  <meta name="description" content="Kebijakan Privasi Qlipz Save mengenai data yang diproses saat menggunakan layanan pengunduh video TikTok publik." />
+  <link rel="canonical" href="https://qlipz-save.vercel.app/privacy.html" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -12,25 +14,55 @@
     .glass { background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.09); }
   </style>
 </head>
-<body class="min-h-screen px-4 py-10">
-  <div class="max-w-3xl mx-auto">
-    <a href="/" class="inline-flex items-center gap-2 text-sm text-purple-400 hover:text-purple-300 mb-6">&larr; Kembali ke Beranda</a>
+<body class="min-h-screen px-4 py-8 flex flex-col">
+  <header class="max-w-4xl w-full mx-auto mb-8 flex flex-wrap items-center justify-between gap-4 glass rounded-2xl px-5 py-3.5">
+    <a href="/" class="text-lg font-extrabold text-white">Qlipz Save</a>
+    <nav class="flex flex-wrap gap-4 text-xs sm:text-sm text-slate-300">
+      <a href="/guides.html" class="hover:text-white">Panduan</a>
+      <a href="/about.html" class="hover:text-white">Tentang Kami</a>
+      <a href="/privacy.html" class="text-white font-semibold">Privasi</a>
+      <a href="/terms.html" class="hover:text-white">Ketentuan</a>
+      <a href="/dmca.html" class="hover:text-white">DMCA</a>
+      <a href="/contact.html" class="hover:text-white">Kontak</a>
+    </nav>
+  </header>
+
+  <main class="max-w-3xl w-full mx-auto flex-1">
     <div class="glass rounded-3xl p-6 sm:p-10 space-y-5 text-sm text-slate-300 leading-relaxed">
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Privacy Policy</h1>
-      <p>Terakhir diperbarui: 2026</p>
-      <p><strong>Qlipz Save</strong> menghargai privasi pengunjung kami. Dokumen ini menjelaskan bagaimana informasi ditangani saat Anda menggunakan layanan kami.</p>
-      <h2 class="text-lg font-bold text-white pt-2">1. Data yang Tidak Kami Simpan</h2>
-      <p>Kami tidak menyimpan salinan video, audio, atau riwayat tautan yang Anda masukkan di server kami. Semua permintaan diproses secara real-time.</p>
-      <h2 class="text-lg font-bold text-white pt-2">2. Cookie &amp; Iklan Pihak Ketiga</h2>
-      <p>Kami dapat bekerja sama dengan jaringan iklan pihak ketiga (seperti Google AdSense, Adsterra, atau Monetag) yang menggunakan cookie untuk menampilkan iklan yang relevan. Anda dapat menonaktifkan cookie melalui pengaturan browser Anda.</p>
-      <h2 class="text-lg font-bold text-white pt-2">3. Persetujuan</h2>
-      <p>Dengan menggunakan Qlipz Save, Anda menyetujui Kebijakan Privasi ini.</p>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Kebijakan Privasi</h1>
+      <p class="text-xs text-slate-400">Terakhir diperbarui: 13 Desember 2026</p>
+      <p><strong>Qlipz Save</strong> menghargai privasi pengunjung kami. Dokumen ini menjelaskan secara transparan data apa saja yang diproses saat Anda mengakses layanan kami.</p>
+
+      <h2 class="text-lg font-bold text-white pt-2">1. Data yang Diproses</h2>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li><strong>Tautan Video (URL):</strong> Tautan TikTok yang Anda kirimkan diproses secara langsung (real-time) untuk mengambil metadata media dan tidak disimpan ke database kami.</li>
+        <li><strong>Alamat IP (Sementara):</strong> Server memproses alamat IP sementara di memori (in-memory) untuk pembatasan laju permintaan (rate limiting) guna mencegah penyalahgunaan.</li>
+        <li><strong>Log Server Standar:</strong> Penyedia hosting (Vercel) dapat mencatat log akses teknis standar seperti waktu akses dan status respons HTTP.</li>
+        <li><strong>Penyimpanan Lokal Browser:</strong> Preferensi bahasa yang Anda pilih disimpan di <code>localStorage</code> browser Anda.</li>
+      </ul>
+
+      <h2 class="text-lg font-bold text-white pt-2">2. Layanan Pihak Ketiga &amp; Cookie</h2>
+      <p>Untuk mengambil informasi video publik, server kami meneruskan tautan yang Anda masukkan ke API pihak ketiga (<strong>TikWM</strong>). Saat ini, Qlipz Save tidak menayangkan iklan pihak ketiga maupun skrip pelacakan analytics tambahan. Jika di kemudian hari layanan iklan diaktifkan, halaman ini akan diperbarui beserta panduan cara menonaktifkan cookie (opt-out).</p>
+
+      <h2 class="text-lg font-bold text-white pt-2">3. Kontak</h2>
+      <p>Jika Anda memiliki pertanyaan mengenai Kebijakan Privasi ini, hubungi kami melalui email di <strong id="privacyEmail" class="text-white">hapeid030@gmail.com</strong>.</p>
     </div>
-  </div>
+  </main>
+
+  <footer class="max-w-4xl w-full mx-auto mt-10 pt-6 border-t border-white/10 text-center text-xs text-slate-400 space-y-2">
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="/guides.html" class="hover:text-white">Panduan</a>
+      <a href="/about.html" class="hover:text-white">Tentang Kami</a>
+      <a href="/privacy.html" class="hover:text-white">Kebijakan Privasi</a>
+      <a href="/terms.html" class="hover:text-white">Syarat &amp; Ketentuan</a>
+      <a href="/dmca.html" class="hover:text-white">DMCA</a>
+      <a href="/contact.html" class="hover:text-white">Kontak</a>
+    </div>
+    <p>&copy; 2026 QlipzSave.</p>
+  </footer>
   <script>
-    if (window.APP_CONFIG) {
-      document.title = `Privacy Policy — ${window.APP_CONFIG.brandName}`;
-      document.body.innerHTML = document.body.innerHTML.replace(/Qlipz Save/g, window.APP_CONFIG.brandName);
+    if (window.APP_CONFIG?.contactEmail) {
+      document.getElementById('privacyEmail').textContent = window.APP_CONFIG.contactEmail;
     }
   </script>
 </body>
