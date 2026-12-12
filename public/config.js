@@ -7,5 +7,5 @@ window.APP_CONFIG = {
   contactEmail: 'admin@qlipzsave.com',
   year: '2026',
   // Tempel URL Smartlink Adsterra di sini untuk tombol Download HD (Watch Ad)
-  smartlinkUrl: ''
+  smartlinkUrl: 'https://araplhn.org/4/839f346910164dadccd1749fdb750f75'
 };
