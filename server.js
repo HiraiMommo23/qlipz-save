@@ -19,7 +19,7 @@ app.post('/api/download', async (req, res) => {
   }
 
   try {
-    const apiUrl = `https://www.tikwm.com/api/?url=${encodeURIComponent(url.trim())}`;
+    const apiUrl = `https://www.tikwm.com/api/?url=${encodeURIComponent(url.trim())}&hd=1`;
     const response = await fetch(apiUrl, {
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
