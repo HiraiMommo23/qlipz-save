@@ -1,0 +1,12 @@
+{
+  "name": "qlipz-save",
+  "version": "1.0.0",
+  "description": "Qlipz Save - TikTok Video Downloader Tanpa Watermark",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  }
+}
