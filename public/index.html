@@ -11,6 +11,7 @@
   <meta property="og:description" content="Download video TikTok tanpa watermark gratis, cepat, kualitas HD (MP4 & MP3)." />
   <meta name="twitter:card" content="summary_large_image" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -78,7 +79,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
           </svg>
         </div>
-        <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">
+        <span id="brandLogoText" class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">
           Qlipz Save
         </span>
       </a>
@@ -319,6 +320,10 @@
   </footer>
 
   <script>
+    const cfg = window.APP_CONFIG || { brandName: 'Qlipz Save', footerBrand: 'QlipzSave', year: '2026' };
+    document.getElementById('brandLogoText').textContent = cfg.brandName;
+    document.title = `${cfg.brandName} — Download Video TikTok Tanpa Watermark HD`;
+
     const translations = {
       id: {
         badge: 'Gratis • Tanpa Watermark • Kualitas HD',
@@ -401,7 +406,11 @@
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
         if (dict[key]) {
-          el.innerHTML = dict[key];
+          let text = dict[key].replace(/Qlipz Save/g, cfg.brandName);
+          if (key === 'footerText') {
+            text = `© ${cfg.year} ${cfg.footerBrand}. All rights reserved.`;
+          }
+          el.innerHTML = text;
         }
       });
       urlInput.placeholder = dict.inputPlaceholder;

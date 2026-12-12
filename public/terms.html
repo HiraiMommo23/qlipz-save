@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terms of Service — Qlipz Save</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #070913; color: #f8fafc; }
@@ -23,5 +24,11 @@
       <p>Qlipz Save tidak berafiliasi dengan TikTok atau ByteDance Ltd. Layanan disediakan "sebagaimana adanya" tanpa jaminan ketersediaan tanpa gangguan.</p>
     </div>
   </div>
+  <script>
+    if (window.APP_CONFIG) {
+      document.title = `Terms of Service — ${window.APP_CONFIG.brandName}`;
+      document.body.innerHTML = document.body.innerHTML.replace(/Qlipz Save/g, window.APP_CONFIG.brandName);
+    }
+  </script>
 </body>
 </html>
