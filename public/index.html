@@ -100,10 +100,10 @@
       </a>
 
       <div class="flex flex-wrap items-center gap-3 sm:gap-5">
-        <a href="/" class="text-xs sm:text-sm text-white font-semibold transition">Beranda</a>
-        <a href="/guides.html" class="text-xs sm:text-sm text-slate-300 hover:text-white font-medium transition">Artikel</a>
-        <a href="/about.html" class="hidden sm:inline text-xs sm:text-sm text-slate-300 hover:text-white font-medium transition">Tentang Kami</a>
-        <a href="/contact.html" class="hidden sm:inline text-xs sm:text-sm text-slate-300 hover:text-white font-medium transition">Kontak</a>
+        <a href="/" data-i18n="navHome" class="text-xs sm:text-sm text-white font-semibold transition">Beranda</a>
+        <a href="/guides.html" data-i18n="navArticles" class="text-xs sm:text-sm text-slate-300 hover:text-white font-medium transition">Artikel</a>
+        <a href="/about.html" data-i18n="navAbout" class="hidden sm:inline text-xs sm:text-sm text-slate-300 hover:text-white font-medium transition">Tentang Kami</a>
+        <a href="/contact.html" data-i18n="navContact" class="hidden sm:inline text-xs sm:text-sm text-slate-300 hover:text-white font-medium transition">Kontak</a>
         <select id="langSelect" aria-label="Language" class="glass text-xs sm:text-sm text-slate-200 rounded-xl px-3 py-1.5 outline-none cursor-pointer">
           <option value="id" class="bg-slate-900">🇮🇩 Indonesia</option>
           <option value="en" class="bg-slate-900">🇺🇸 English</option>
@@ -354,6 +354,10 @@
 
     const translations = {
       id: {
+        navHome: 'Beranda',
+        navArticles: 'Artikel',
+        navAbout: 'Tentang Kami',
+        navContact: 'Kontak',
         badge: 'Gratis • Tanpa Watermark • Kualitas HD',
         heroTitle: 'Download Video TikTok Tanpa Watermark',
         heroSub: 'Tempelkan tautan video TikTok di bawah ini untuk mengunduh video MP4 kualitas HD atau audio MP3 secara instan.',
@@ -388,6 +392,10 @@
         footerText: '© 2026 QlipzSave. All rights reserved.'
       },
       ms: {
+        navHome: 'Utama',
+        navArticles: 'Artikel',
+        navAbout: 'Tentang Kami',
+        navContact: 'Hubungi',
         badge: 'Percuma • Tanpa Watermark • Kualiti HD',
         heroTitle: 'Muat Turun Video TikTok Tanpa Watermark',
         heroSub: 'Tampal pautan video TikTok di bawah untuk memuat turun video MP4 HD atau audio MP3 secara pantas.',
@@ -408,6 +416,10 @@
         footerText: '© 2026 QlipzSave. All rights reserved.'
       },
       es: {
+        navHome: 'Inicio',
+        navArticles: 'Artículos',
+        navAbout: 'Acerca de',
+        navContact: 'Contacto',
         badge: 'Gratis • Sin Marca de Agua • Calidad HD',
         heroTitle: 'Descargar Videos de TikTok Sin Marca de Agua',
         heroSub: 'Pega el enlace del video de TikTok abajo para descargar videos MP4 HD o audio MP3 al instante.',
@@ -428,6 +440,10 @@
         footerText: '© 2026 QlipzSave. All rights reserved.'
       },
       pt: {
+        navHome: 'Início',
+        navArticles: 'Artigos',
+        navAbout: 'Sobre',
+        navContact: 'Contato',
         badge: 'Grátis • Sem Marca d\'Água • Qualidade HD',
         heroTitle: 'Baixar Vídeos do TikTok Sem Marca d\'Água',
         heroSub: 'Cole o link do vídeo do TikTok abaixo para baixar vídeos MP4 HD ou áudio MP3 instantaneamente.',
@@ -448,6 +464,10 @@
         footerText: '© 2026 QlipzSave. All rights reserved.'
       },
       fr: {
+        navHome: 'Accueil',
+        navArticles: 'Articles',
+        navAbout: 'À propos',
+        navContact: 'Contact',
         badge: 'Gratuit • Sans Filigrane • Qualité HD',
         heroTitle: 'Télécharger des Vidéos TikTok Sans Filigrane',
         heroSub: 'Collez le lien TikTok ci-dessous pour télécharger instantanément des vidéos MP4 HD ou audio MP3.',
@@ -468,6 +488,10 @@
         footerText: '© 2026 QlipzSave. All rights reserved.'
       },
       vi: {
+        navHome: 'Trang chủ',
+        navArticles: 'Bài viết',
+        navAbout: 'Giới thiệu',
+        navContact: 'Liên hệ',
         badge: 'Miễn Phí • Không Logo • Chất Lượng HD',
         heroTitle: 'Tải Video TikTok Không Logo',
         heroSub: 'Dán liên kết video TikTok bên dưới để tải ngay video MP4 HD hoặc âm thanh MP3.',
@@ -488,6 +512,10 @@
         footerText: '© 2026 QlipzSave. All rights reserved.'
       },
       th: {
+        navHome: 'หน้าแรก',
+        navArticles: 'บทความ',
+        navAbout: 'เกี่ยวกับเรา',
+        navContact: 'ติดต่อ',
         badge: 'ฟรี • ไม่มีลายน้ำ • คุณภาพ HD',
         heroTitle: 'ดาวน์โหลดวิดีโอ TikTok ไม่มีลายน้ำ',
         heroSub: 'วางลิงก์วิดีโอ TikTok ด้านล่างเพื่อดาวน์โหลดวิดีโอ MP4 HD หรือไฟล์เสียง MP3 ทันที',
@@ -508,6 +536,10 @@
         footerText: '© 2026 QlipzSave. All rights reserved.'
       },
       ja: {
+        navHome: 'ホーム',
+        navArticles: '記事',
+        navAbout: '概要',
+        navContact: 'お問い合わせ',
         badge: '無料 • 透かしなし • HD画質',
         heroTitle: 'TikTok動画を透かしなしでダウンロード',
         heroSub: '下にTikTok動画のリンクを貼り付けて、HD MP4動画やMP3音声をすぐに保存できます。',
@@ -528,6 +560,10 @@
         footerText: '© 2026 QlipzSave. All rights reserved.'
       },
       ko: {
+        navHome: '홈',
+        navArticles: '아티클',
+        navAbout: '소개',
+        navContact: '문의',
         badge: '무료 • 워터마크 없음 • HD 화질',
         heroTitle: '워터마크 없이 TikTok 동영상 다운로드',
         heroSub: '아래에 TikTok 동영상 링크를 붙여넣어 HD MP4 동영상이나 MP3 오디오를 즉시 저장하세요.',
@@ -548,6 +584,10 @@
         footerText: '© 2026 QlipzSave. All rights reserved.'
       },
       en: {
+        navHome: 'Home',
+        navArticles: 'Articles',
+        navAbout: 'About',
+        navContact: 'Contact',
         badge: 'Free • No Watermark • HD Quality',
         heroTitle: 'Download TikTok Videos Without Watermark',
         heroSub: 'Paste a TikTok video link below to instantly download HD MP4 videos or MP3 audio.',
@@ -582,6 +622,10 @@
         footerText: '© 2026 QlipzSave. All rights reserved.'
       },
       ms: {
+        navHome: 'Utama',
+        navArticles: 'Artikel',
+        navAbout: 'Tentang Kami',
+        navContact: 'Hubungi',
         badge: 'Percuma • Tanpa Watermark • Kualiti HD',
         heroTitle: 'Muat Turun Video TikTok Tanpa Watermark',
         heroSub: 'Tampal pautan video TikTok di bawah untuk memuat turun video MP4 HD atau audio MP3 secara pantas.',
@@ -602,6 +646,10 @@
         footerText: '© 2026 QlipzSave. All rights reserved.'
       },
       es: {
+        navHome: 'Inicio',
+        navArticles: 'Artículos',
+        navAbout: 'Acerca de',
+        navContact: 'Contacto',
         badge: 'Gratis • Sin Marca de Agua • Calidad HD',
         heroTitle: 'Descargar Videos de TikTok Sin Marca de Agua',
         heroSub: 'Pega el enlace del video de TikTok abajo para descargar videos MP4 HD o audio MP3 al instante.',
@@ -622,6 +670,10 @@
         footerText: '© 2026 QlipzSave. All rights reserved.'
       },
       pt: {
+        navHome: 'Início',
+        navArticles: 'Artigos',
+        navAbout: 'Sobre',
+        navContact: 'Contato',
         badge: 'Grátis • Sem Marca d\'Água • Qualidade HD',
         heroTitle: 'Baixar Vídeos do TikTok Sem Marca d\'Água',
         heroSub: 'Cole o link do vídeo do TikTok abaixo para baixar vídeos MP4 HD ou áudio MP3 instantaneamente.',
@@ -642,6 +694,10 @@
         footerText: '© 2026 QlipzSave. All rights reserved.'
       },
       fr: {
+        navHome: 'Accueil',
+        navArticles: 'Articles',
+        navAbout: 'À propos',
+        navContact: 'Contact',
         badge: 'Gratuit • Sans Filigrane • Qualité HD',
         heroTitle: 'Télécharger des Vidéos TikTok Sans Filigrane',
         heroSub: 'Collez le lien TikTok ci-dessous pour télécharger instantanément des vidéos MP4 HD ou audio MP3.',
@@ -662,6 +718,10 @@
         footerText: '© 2026 QlipzSave. All rights reserved.'
       },
       vi: {
+        navHome: 'Trang chủ',
+        navArticles: 'Bài viết',
+        navAbout: 'Giới thiệu',
+        navContact: 'Liên hệ',
         badge: 'Miễn Phí • Không Logo • Chất Lượng HD',
         heroTitle: 'Tải Video TikTok Không Logo',
         heroSub: 'Dán liên kết video TikTok bên dưới để tải ngay video MP4 HD hoặc âm thanh MP3.',
@@ -682,6 +742,10 @@
         footerText: '© 2026 QlipzSave. All rights reserved.'
       },
       th: {
+        navHome: 'หน้าแรก',
+        navArticles: 'บทความ',
+        navAbout: 'เกี่ยวกับเรา',
+        navContact: 'ติดต่อ',
         badge: 'ฟรี • ไม่มีลายน้ำ • คุณภาพ HD',
         heroTitle: 'ดาวน์โหลดวิดีโอ TikTok ไม่มีลายน้ำ',
         heroSub: 'วางลิงก์วิดีโอ TikTok ด้านล่างเพื่อดาวน์โหลดวิดีโอ MP4 HD หรือไฟล์เสียง MP3 ทันที',
@@ -702,6 +766,10 @@
         footerText: '© 2026 QlipzSave. All rights reserved.'
       },
       ja: {
+        navHome: 'ホーム',
+        navArticles: '記事',
+        navAbout: '概要',
+        navContact: 'お問い合わせ',
         badge: '無料 • 透かしなし • HD画質',
         heroTitle: 'TikTok動画を透かしなしでダウンロード',
         heroSub: '下にTikTok動画のリンクを貼り付けて、HD MP4動画やMP3音声をすぐに保存できます。',
@@ -722,6 +790,10 @@
         footerText: '© 2026 QlipzSave. All rights reserved.'
       },
       ko: {
+        navHome: '홈',
+        navArticles: '아티클',
+        navAbout: '소개',
+        navContact: '문의',
         badge: '무료 • 워터마크 없음 • HD 화질',
         heroTitle: '워터마크 없이 TikTok 동영상 다운로드',
         heroSub: '아래에 TikTok 동영상 링크를 붙여넣어 HD MP4 동영상이나 MP3 오디오를 즉시 저장하세요.',
