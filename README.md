@@ -1,6 +1,20 @@
-# Qlipz Save — TikTok Video Downloader (White-Label)
+# Qlipz Save — Multi-Platform Video Downloader (White-Label)
 
-Website downloader video TikTok tanpa watermark dengan desain **Dark Glassmorphism**, mendukung download langsung (MP4, HD, MP3), multi-bahasa (ID/EN), FAQ SEO, dan slot iklan siap pakai.
+Website downloader video semua platform dengan desain **Dark Glassmorphism**, mendukung download langsung (MP4, HD, MP3), multi-bahasa, FAQ SEO, dan slot iklan siap pakai.
+
+## Platform yang Didukung
+Satu kolom tempel link, platform terdeteksi otomatis:
+TikTok (tanpa watermark, via TikWM), YouTube & Shorts, Instagram, Facebook,
+X (Twitter), Reddit, Pinterest, Vimeo, Twitch, SoundCloud, Snapchat,
+Dailymotion, Bilibili, Tumblr, dan VK (via instance Cobalt gratis).
+
+## Konfigurasi Provider (Opsional)
+Platform selain TikTok memakai instance Cobalt komunitas gratis. Instance
+bisa berganti/mati sewaktu-waktu; daftarnya bisa dioverride lewat environment
+variable di Vercel:
+
+- `COBALT_INSTANCES` — daftar URL instance dipisah koma, dicoba berurutan.
+- `COBALT_API_KEY` — hanya jika memakai instance Cobalt milik sendiri.
 
 ## Cara Ganti Nama Brand & Email
 Cukup edit 1 file: `public/config.js`

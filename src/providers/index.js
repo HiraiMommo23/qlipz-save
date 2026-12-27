@@ -1,29 +1,25 @@
 const { fetchFromTikwm } = require('./tikwm');
-
-const providers = [
-  { name: 'tikwm', fetch: fetchFromTikwm }
-];
+const { fetchFromCobalt } = require('./cobalt');
 
 /**
- * Queries configured providers in order until one succeeds or returns a definitive 404.
+ * Routes a validated media URL to the right provider: TikTok keeps using
+ * TikWM (no watermark, HD, photo posts), every other supported platform
+ * goes through the free Cobalt instances.
  */
-async function fetchTikTokMedia(tiktokUrl) {
-  let lastError = null;
-
-  for (const provider of providers) {
-    try {
-      const result = await provider.fetch(tiktokUrl);
-      if (result.ok || result.status === 404) {
-        return result;
-      }
-    } catch (err) {
-      lastError = err;
+async function fetchMedia(url, platform) {
+  if (!platform || platform.id === 'tiktok') {
+    const result = await fetchFromTikwm(url);
+    if (result.ok) {
+      result.data.platform = 'tiktok';
+      result.data.platformName = 'TikTok';
     }
+    return result;
   }
-
-  throw lastError || new Error('All providers failed');
+  return fetchFromCobalt(url, platform);
 }
 
 module.exports = {
-  fetchTikTokMedia
+  fetchMedia,
+  // Backwards-compatible alias
+  fetchTikTokMedia: (url) => fetchMedia(url, { id: 'tiktok', name: 'TikTok' })
 };

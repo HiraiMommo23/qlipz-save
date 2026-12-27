@@ -3,8 +3,8 @@ const path = require('path');
 const { Readable, Transform } = require('stream');
 const { pipeline } = require('stream/promises');
 const { securityHeaders, createRateLimiter } = require('./src/middleware/security');
-const { validateTikTokUrl, safeFetchMedia } = require('./src/utils/urlValidator');
-const { fetchTikTokMedia } = require('./src/providers');
+const { validateMediaPageUrl, safeFetchMedia } = require('./src/utils/urlValidator');
+const { fetchMedia } = require('./src/providers');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -43,9 +43,9 @@ function sanitizeFilename(rawName) {
   return base || 'qlipz-save-media.mp4';
 }
 
-// API endpoint to fetch TikTok media metadata
+// API endpoint to fetch media metadata for any supported platform
 app.post('/api/download', downloadLimiter, async (req, res) => {
-  const check = validateTikTokUrl(req.body?.url);
+  const check = validateMediaPageUrl(req.body?.url);
   if (!check.valid) {
     return res.status(400).json({
       success: false,
@@ -54,7 +54,7 @@ app.post('/api/download', downloadLimiter, async (req, res) => {
   }
 
   try {
-    const result = await fetchTikTokMedia(check.url);
+    const result = await fetchMedia(check.url, check.platform);
     if (!result.ok) {
       return res.status(result.status || 404).json({
         success: false,

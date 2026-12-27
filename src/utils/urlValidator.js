@@ -11,6 +11,38 @@ const TIKTOK_ALLOWED_HOSTS = new Set([
   'lite.tiktok.com'
 ]);
 
+const PLATFORMS = [
+  { id: 'tiktok', name: 'TikTok', hosts: ['tiktok.com'] },
+  { id: 'youtube', name: 'YouTube', hosts: ['youtube.com', 'youtu.be', 'youtube-nocookie.com'] },
+  { id: 'instagram', name: 'Instagram', hosts: ['instagram.com'] },
+  { id: 'facebook', name: 'Facebook', hosts: ['facebook.com', 'fb.watch', 'fb.com'] },
+  { id: 'twitter', name: 'X (Twitter)', hosts: ['twitter.com', 'x.com'] },
+  { id: 'reddit', name: 'Reddit', hosts: ['reddit.com', 'redd.it'] },
+  { id: 'pinterest', name: 'Pinterest', hosts: ['pinterest.com', 'pin.it'] },
+  { id: 'vimeo', name: 'Vimeo', hosts: ['vimeo.com'] },
+  { id: 'twitch', name: 'Twitch', hosts: ['twitch.tv'] },
+  { id: 'soundcloud', name: 'SoundCloud', hosts: ['soundcloud.com'] },
+  { id: 'snapchat', name: 'Snapchat', hosts: ['snapchat.com'] },
+  { id: 'dailymotion', name: 'Dailymotion', hosts: ['dailymotion.com', 'dai.ly'] },
+  { id: 'bilibili', name: 'Bilibili', hosts: ['bilibili.com', 'b23.tv'] },
+  { id: 'tumblr', name: 'Tumblr', hosts: ['tumblr.com'] },
+  { id: 'vk', name: 'VK', hosts: ['vk.com', 'vkvideo.ru'] }
+];
+
+function detectPlatform(hostname) {
+  const host = hostname.toLowerCase();
+  for (const platform of PLATFORMS) {
+    if (platform.hosts.some((h) => host === h || host.endsWith(`.${h}`))) {
+      return platform;
+    }
+  }
+  // Regional Pinterest domains such as pinterest.co.id / id.pinterest.com
+  if (/(^|\.)pinterest\.[a-z.]+$/.test(host)) {
+    return PLATFORMS.find((p) => p.id === 'pinterest');
+  }
+  return null;
+}
+
 const MEDIA_ALLOWED_SUFFIXES = [
   'tikwm.com',
   'tiktokcdn.com',
@@ -21,7 +53,31 @@ const MEDIA_ALLOWED_SUFFIXES = [
   'ibytedtos.com',
   'muscdn.com',
   'byteoversea.com',
-  'ttwstatic.com'
+  'ttwstatic.com',
+  // Cobalt tunnel instances (free community servers)
+  'xenon.zone',
+  'cjs.nz',
+  // Platform media CDNs returned by the cobalt provider
+  'googlevideo.com',
+  'ytimg.com',
+  'fbcdn.net',
+  'cdninstagram.com',
+  'twimg.com',
+  'vimeocdn.com',
+  'vimeo.com',
+  'redditmedia.com',
+  'redd.it',
+  'pinimg.com',
+  'sndcdn.com',
+  'scdn.co',
+  'jtvnw.net',
+  'dailymotion.com',
+  'dmcdn.net',
+  'bilivideo.com',
+  'hdslb.com',
+  'tumblr.com',
+  'vkuser.net',
+  'userapi.com'
 ];
 
 /**
@@ -96,6 +152,37 @@ function validateTikTokUrl(rawUrl) {
   }
 
   return { valid: true, url: parsed.toString() };
+}
+
+/**
+ * Validates a user-submitted URL against every supported platform and
+ * reports which platform it belongs to.
+ */
+function validateMediaPageUrl(rawUrl) {
+  if (typeof rawUrl !== 'string') {
+    return { valid: false, error: 'URL harus berupa teks.' };
+  }
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.length > 500) {
+    return { valid: false, error: 'Panjang URL tidak valid.' };
+  }
+  let parsed;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return { valid: false, error: 'Format URL tidak valid.' };
+  }
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+    return { valid: false, error: 'Protokol URL harus HTTP atau HTTPS.' };
+  }
+  const platform = detectPlatform(parsed.hostname);
+  if (!platform) {
+    return {
+      valid: false,
+      error: 'Platform belum didukung. Gunakan link TikTok, YouTube, Instagram, Facebook, X, Reddit, Pinterest, Vimeo, Twitch, atau SoundCloud.'
+    };
+  }
+  return { valid: true, url: parsed.toString(), platform };
 }
 
 /**
@@ -186,8 +273,11 @@ async function safeFetchMedia(rawUrl, { timeoutMs = 15000, maxRedirects = 3 } = 
 }
 
 module.exports = {
+  PLATFORMS,
+  detectPlatform,
   isPrivateIp,
   validateTikTokUrl,
+  validateMediaPageUrl,
   validateMediaUrl,
   safeFetchMedia
 };
