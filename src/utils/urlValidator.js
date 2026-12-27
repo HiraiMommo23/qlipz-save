@@ -57,6 +57,8 @@ const MEDIA_ALLOWED_SUFFIXES = [
   // Cobalt tunnel instances (free community servers)
   'xenon.zone',
   'cjs.nz',
+  'meowing.de',
+  'liubquanti.click',
   // Platform media CDNs returned by the cobalt provider
   'googlevideo.com',
   'ytimg.com',

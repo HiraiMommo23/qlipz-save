@@ -9,7 +9,10 @@
  */
 const DEFAULT_INSTANCES = [
   'https://rue-cobalt.xenon.zone',
-  'https://cobaltapi.cjs.nz'
+  'https://cobaltapi.cjs.nz',
+  // Slower, but its YouTube session works for videos the others reject
+  // with error.api.youtube.login
+  'https://api.cobalt.liubquanti.click'
 ];
 
 function getInstances() {
